@@ -9,7 +9,7 @@ import PageLayout from '../layouts/PageLayout.astro';
     <header class="page-heading">
       <p class="eyebrow">Your information, explained</p>
       <h1>Privacy <em>Policy</em></h1>
-      <p class="effective">Effective date: <strong>November 17, 2026</strong></p>
+      <p class="effective">Effective date: <strong>November 24, 2026</strong></p>
       <p class="lede">This policy describes how DIVERTI handles information when you use the app or visit our website.</p>
     </header>
 
@@ -30,6 +30,7 @@ import PageLayout from '../layouts/PageLayout.astro';
         <h2>Food search and barcode lookup</h2>
         <p>If you choose to search for a food using Search all food sources, your search terms are sent to Open Food Facts and to a DIVERTI lookup service hosted on Cloudflare Workers. The DIVERTI service forwards the search terms to USDA FoodData Central to retrieve food information.</p>
         <p>If you scan a barcode, its barcode value may be sent to Open Food Facts and/or the DIVERTI lookup service, which queries USDA FoodData Central for food information.</p>
+        <p>Open Food Facts retains API access logs that include client IP addresses and full request URLs, which may contain food search terms and barcode values. Open Food Facts uses visit logs for security, technical analysis, and popularity measurement. Its published <a href="https://world.openfoodfacts.org/privacy">privacy policy</a> describes a three-year retention period for visit logs. These records are handled by Open Food Facts under its own privacy policy.</p>
         <p>These food lookup requests do not include your journal entries, symptom notes, hydration records, or personal goals. DIVERTI requests camera permission for barcode scanning; according to the app’s lookup process, the barcode value—not camera images—is sent for lookup.</p>
         <p>To enforce limits on the USDA lookup service, the active DIVERTI Cloudflare Worker hashes the connecting IP address directly with unsalted SHA-256 and uses that hash as a rate-limiting identifier. Rate-limit records include request timestamps and use a 60-second window; the Worker allows up to 10 requests per IP in that window. The Worker also limits upstream requests to 500 per 24-hour window, and upstream request records include timestamps and use a 24-hour window. Hashing does not make the IP identifier anonymous or guarantee that it cannot be associated with a connection.</p>
         <p>Expired rate-limit and upstream request records are removed through cleanup operations, but removal is not guaranteed at an exact time. Cloudflare Workers Logs are disabled for this Worker. This does not mean Cloudflare performs no infrastructure-level processing or logging: Cloudflare may still process connection metadata, such as IP addresses, at the infrastructure level. Open Food Facts, USDA, Cloudflare, and other service providers may handle or retain technical request information under their own practices and policies.</p>
@@ -66,7 +67,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 
       <section>
         <h2>Other services and device diagnostics</h2>
-        <p>DIVERTI does not currently include an account, advertising, analytics, third-party crash-reporting, or DIVERTI cloud-sync integration. This statement does not cover diagnostics or services provided by Apple, your device, or third-party infrastructure.</p>
+        <p>DIVERTI does not currently include an account, advertising, dedicated analytics SDK, third-party crash-reporting, or DIVERTI cloud-sync integration. Third-party food lookup providers may independently use request information for technical analysis, popularity measurement, security, and service operations, as described above. This statement does not cover diagnostics or services provided by Apple, your device, or third-party infrastructure.</p>
       </section>
 
       <section>
