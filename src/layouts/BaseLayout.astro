@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/dm-sans/wght.css';
-const { title = 'DIVERTI — Diverticular Health Tracker', description = 'A thoughtful way to keep track of food, fiber, hydration, and digestive wellbeing.' } = Astro.props;
+const { title = 'DIVERTI — Diverticular Health Tracker', description = 'A simple way to keep track of food, fiber, hydration, symptoms, and digestive wellbeing.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -26,7 +26,7 @@ const { title = 'DIVERTI — Diverticular Health Tracker', description = 'A thou
     --sage: #A8B5A2;
     --charcoal: #28312C;
     --clay: #C9876B;
-    --muted: #646D66;
+    --muted: #5E675F;
     --line: rgba(40, 49, 44, .15);
     --serif: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
     --sans: 'DM Sans', 'Avenir Next', Avenir, sans-serif;
@@ -40,7 +40,7 @@ const { title = 'DIVERTI — Diverticular Health Tracker', description = 'A thou
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; min-width: 320px; }
   a { color: inherit; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; border-radius: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--charcoal); outline-offset: 4px; border-radius: 3px; }
   ::selection { color: var(--cream); background: var(--eucalyptus); }
   .shell { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
   .eyebrow { margin: 0 0 20px; color: var(--eucalyptus); font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
