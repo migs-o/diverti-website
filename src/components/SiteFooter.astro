@@ -7,6 +7,21 @@
       <a href="/support">Support</a>
       <a href="mailto:support@diverti.app">support@diverti.app</a>
     </nav>
+    <nav class="social-links" aria-label="DIVERTI social media">
+      <a href="https://www.instagram.com/divertiapp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.15" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.75" cy="6.6" r="1.15" fill="currentColor"/></svg>
+      </a>
+      <a href="https://www.facebook.com/getdiverti/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.6 21v-8.2h2.75l.42-3.2H13.6V7.56c0-.93.26-1.56 1.6-1.56h1.7V3.14A22.5 22.5 0 0 0 14.42 3c-2.46 0-4.14 1.5-4.14 4.25V9.6H7.5v3.2h2.78V21h3.32Z" fill="currentColor"/></svg>
+      </a>
+      <a href="https://www.threads.com/@divertiapp" target="_blank" rel="noopener noreferrer" aria-label="Threads (opens in a new tab)">
+        <!-- Threads icon from Simple Icons, CC0 1.0 Universal. -->
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098c1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015c-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164c1.43 1.783 3.631 2.698 6.54 2.717c2.623-.02 4.358-.631 5.8-2.045c1.647-1.613 1.618-3.593 1.09-4.798c-.31-.71-.873-1.3-1.634-1.75c-.192 1.352-.622 2.446-1.284 3.272c-.886 1.102-2.14 1.704-3.73 1.79c-1.202.065-2.361-.218-3.259-.801c-1.063-.689-1.685-1.74-1.752-2.964c-.065-1.19.408-2.285 1.33-3.082c.88-.76 2.119-1.207 3.583-1.291a14 14 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757c-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.18c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388q.163.07.321.142c1.49.7 2.58 1.761 3.154 3.07c.797 1.82.871 4.79-1.548 7.158c-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69q-.362 0-.739.021c-1.836.103-2.98.946-2.916 2.143c.067 1.256 1.452 1.839 2.784 1.767c1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@DIVERTI" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 3c.24 2.04 1.37 3.26 3.4 3.4v3.15a8.1 8.1 0 0 1-3.38-.88v6.5c0 4.15-4.52 6.7-8.05 4.6-3.54-2.1-3.08-7.55.81-9.02a6.1 6.1 0 0 1 3.13-.36v3.3c-1.6-.5-3.12.3-3.36 1.77-.25 1.47 1.1 2.72 2.57 2.37.96-.22 1.59-1.06 1.59-2.2V3h3.29Z" fill="currentColor"/></svg>
+      </a>
+    </nav>
   </div>
   <div class="shell footer-bottom">
     <span>© 2026 DIVERTI</span>
@@ -24,13 +39,18 @@
   nav { display: flex; align-items: center; gap: clamp(17px, 2.5vw, 34px); }
   nav a { font-size: .87rem; text-decoration: none; transition: color .2s ease; }
   nav a:hover { color: var(--eucalyptus); }
+  .social-links { gap: 8px; }
+  .social-links a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--eucalyptus); transition: color .2s ease, background-color .2s ease; }
+  .social-links a:hover { color: var(--cream); background: var(--eucalyptus); }
+  .social-links svg { width: 21px; height: 21px; display: block; }
   .footer-bottom { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--muted); font-size: .75rem; }
   .footer-bottom p { margin: 0; text-align: center; }
   .footer-bottom a { color: var(--eucalyptus); text-decoration: none; white-space: nowrap; }
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .footer-main { min-height: 0; padding-block: 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
     .footer-main > p { margin: 0; text-align: right; font-size: .92rem; }
-    nav { grid-column: 1 / -1; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    .footer-main > nav:not(.social-links) { grid-column: 1 / -1; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+    .social-links { grid-column: 1 / -1; justify-content: center; }
     .footer-bottom { min-height: 0; padding-block: 16px; flex-wrap: wrap; gap: 12px 20px; font-size: .72rem; }
     .footer-bottom p { order: 3; flex-basis: 100%; text-align: left; line-height: 1.5; }
   }
