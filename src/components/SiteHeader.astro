@@ -1,3 +1,8 @@
+---
+import roadmap from '../data/roadmap.json';
+
+const hasRoadmapContent = roadmap.groups.some((group) => group.items.slice(0, 5).length > 0);
+---
 <header class="site-header shell">
   <a class="wordmark" href="/#top" aria-label="DIVERTI home">DIVERTI<span>.</span></a>
   <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu" hidden>
@@ -8,6 +13,7 @@
     <a href="/#why">Why DIVERTI</a>
     <a href="/#tracking">Daily tracking</a>
     <a href="/#patterns">Your patterns</a>
+    {hasRoadmapContent && <a href="/#roadmap">Roadmap</a>}
     <a href="/privacy">Privacy</a>
     <a href="/support">Support</a>
     <a class="header-link" href="/#signup">Get notified <span aria-hidden="true">↗</span></a>

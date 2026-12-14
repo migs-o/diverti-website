@@ -1,0 +1,38 @@
+{
+  "heading": "What's next for DIVERTI",
+  "intro": "DIVERTI is continuing to evolve. Here's what's available today, what's coming next, and what we're exploring for the future.",
+  "groups": [
+    {
+      "id": "available-now",
+      "heading": "Available now",
+      "items": [
+        "Fiber tracking",
+        "Hydration tracking",
+        "Symptom and bowel movement logging",
+        "Personal health trends",
+        "Shareable reports"
+      ]
+    },
+    {
+      "id": "coming-next",
+      "heading": "Coming next",
+      "items": [
+        "Saved meals",
+        "Faster repeat food logging",
+        "Personalized reminders",
+        "Quick logging shortcuts",
+        "In-app feedback"
+      ]
+    },
+    {
+      "id": "in-the-pipeline",
+      "heading": "In the pipeline",
+      "items": [
+        "Cloud backup and restore",
+        "Expanded insights",
+        "Enhanced reporting"
+      ]
+    }
+  ],
+  "disclaimer": "Plans may evolve based on user feedback and development priorities."
+}
