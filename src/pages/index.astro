@@ -2,6 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import roadmap from '../data/roadmap.json';
+
+const roadmapGroups = roadmap.groups
+  .map((group) => ({ ...group, items: group.items.slice(0, 5) }))
+  .filter((group) => group.items.length > 0);
 ---
 <BaseLayout>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -109,6 +114,32 @@ import SiteFooter from '../components/SiteFooter.astro';
       </div>
     </section>
 
+    {roadmapGroups.length > 0 && (
+      <section class="roadmap section" id="roadmap" aria-labelledby="roadmap-heading">
+        <div class="shell">
+          <header class="roadmap-heading">
+            <p class="eyebrow">Product roadmap</p>
+            <h2 id="roadmap-heading">{roadmap.heading}</h2>
+            <p class="roadmap-intro">{roadmap.intro}</p>
+          </header>
+          <div class:list={['roadmap-groups', `roadmap-groups--${roadmapGroups.length}`]}>
+            {roadmapGroups.map((group, index) => (
+              <article class="roadmap-group" aria-labelledby={`roadmap-group-${group.id}`}>
+                <div class="roadmap-group-heading">
+                  <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <h3 id={`roadmap-group-${group.id}`}>{group.heading}</h3>
+                </div>
+                <ul>
+                  {group.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p class="roadmap-disclaimer">{roadmap.disclaimer}</p>
+        </div>
+      </section>
+    )}
+
     <section class="coming" id="signup">
       <div class="shell coming-inner">
         <p class="eyebrow">On its way</p>
@@ -212,6 +243,24 @@ import SiteFooter from '../components/SiteFooter.astro';
   .privacy-details p, .privacy-caveat { color: var(--muted); font-size: .9rem; line-height: 1.6; }
   .privacy-details p { margin: 0; }
   .privacy-caveat { margin: 24px 0 0; padding-left: 14px; border-left: 2px solid var(--sage); }
+  .roadmap { scroll-margin-top: 24px; background: var(--ivory); }
+  .roadmap.section { padding-block: clamp(68px, 8vw, 104px); }
+  .roadmap-heading { max-width: 760px; }
+  .roadmap-heading .eyebrow { margin-bottom: 15px; }
+  .roadmap-heading h2 { margin: 0; font-size: clamp(2.4rem, 5.2vw, 4.4rem); line-height: 1; }
+  .roadmap-intro { max-width: 700px; margin: 18px 0 0; color: var(--muted); font-size: 1.06rem; line-height: 1.7; }
+  .roadmap-groups { display: grid; align-items: stretch; gap: clamp(16px, 2.2vw, 28px); margin-top: 35px; }
+  .roadmap-groups--1 { grid-template-columns: minmax(0, min(100%, 760px)); }
+  .roadmap-groups--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .roadmap-groups--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .roadmap-group { min-width: 0; padding: 22px 20px 24px; border: 1px solid var(--line); border-top: 3px solid var(--eucalyptus); background: var(--cream); }
+  .roadmap-group-heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+  .roadmap-group-heading > span { flex: 0 0 auto; color: #976148; font-size: .7rem; letter-spacing: .08em; }
+  .roadmap-group h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.28rem, 1.8vw, 1.55rem); font-weight: 400; letter-spacing: -.025em; line-height: 1.2; }
+  .roadmap-group ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .roadmap-group li { position: relative; padding-left: 19px; color: var(--muted); font-size: .95rem; line-height: 1.55; overflow-wrap: anywhere; }
+  .roadmap-group li::before { content: ''; position: absolute; top: .65em; left: 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+  .roadmap-disclaimer { margin: 24px 0 0; color: var(--muted); font-family: var(--serif); font-size: .98rem; font-style: italic; line-height: 1.5; }
   .coming { padding-block: clamp(83px, 10vw, 124px); background: #E8EAE1; text-align: center; }
   .coming-inner { display: flex; flex-direction: column; align-items: center; }
   .coming .eyebrow { margin-bottom: 18px; }
@@ -261,6 +310,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     .hero-inner { min-height: unset; grid-template-columns: 1fr; gap: 15px; padding-block: 46px 23px; }
     .hero-copy { padding-block: 10px 0; }
     .hero-product { width: min(100%, 440px); justify-self: center; }
+    .roadmap-groups--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
     .shell { width: min(100% - 40px, 560px); }
@@ -292,6 +342,8 @@ import SiteFooter from '../components/SiteFooter.astro';
     .report-caption { text-align: left; }
     .trends-product { justify-self: center; }
     .privacy-layout { gap: 26px; }
+    .roadmap.section { padding-block: 72px; }
+    .roadmap-groups--2, .roadmap-groups--3 { grid-template-columns: minmax(0, 1fr); }
     .privacy-details { gap: 19px; }
     .footer-main { min-height: 0; padding-block: 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
     .footer-main > p { margin: 0; text-align: right; font-size: .92rem; }

@@ -1,37 +1,111 @@
+---
+import roadmap from '../data/roadmap.json';
+
+const hasRoadmapContent = roadmap.groups.some((group) => group.items.slice(0, 5).length > 0);
+---
 <header class="site-header shell">
   <a class="wordmark" href="/#top" aria-label="DIVERTI home">DIVERTI<span>.</span></a>
-  <nav aria-label="Main navigation">
+  <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open navigation menu" hidden>
+    <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="menu-label">Menu</span>
+  </button>
+  <nav class="main-navigation" id="primary-navigation" aria-label="Main navigation">
     <a href="/#why">Why DIVERTI</a>
     <a href="/#tracking">Daily tracking</a>
     <a href="/#patterns">Your patterns</a>
+    {hasRoadmapContent && <a href="/#roadmap">Roadmap</a>}
     <a href="/privacy">Privacy</a>
     <a href="/support">Support</a>
+    <a class="header-link" href="/#signup">Get notified <span aria-hidden="true">↗</span></a>
   </nav>
-  <a class="header-link" href="/#signup">Get notified <span aria-hidden="true">↗</span></a>
 </header>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const menuButton = header?.querySelector('.menu-toggle');
+  const mainNavigation = header?.querySelector('.main-navigation');
+  const menuLabel = menuButton?.querySelector('.menu-label');
+
+  if (header && menuButton && mainNavigation && !header.hasAttribute('data-menu-ready')) {
+    const menuIsOpen = () => menuButton.getAttribute('aria-expanded') === 'true';
+    const closeMenu = (restoreFocus = false) => {
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation menu');
+      if (menuLabel) menuLabel.textContent = 'Menu';
+      header.removeAttribute('data-menu-open');
+      if (restoreFocus) menuButton.focus();
+    };
+
+    menuButton.hidden = false;
+    header.setAttribute('data-menu-ready', '');
+
+    menuButton.addEventListener('click', () => {
+      const opening = !menuIsOpen();
+      menuButton.setAttribute('aria-expanded', String(opening));
+      menuButton.setAttribute('aria-label', opening ? 'Close navigation menu' : 'Open navigation menu');
+      if (menuLabel) menuLabel.textContent = opening ? 'Close' : 'Menu';
+      header.toggleAttribute('data-menu-open', opening);
+    });
+
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuIsOpen()) {
+        event.preventDefault();
+        closeMenu(true);
+      }
+    });
+
+    header.addEventListener('focusout', (event) => {
+      if (menuIsOpen() && !header.contains(event.relatedTarget)) closeMenu();
+    });
+
+    mainNavigation.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a') && menuIsOpen()) closeMenu();
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (menuIsOpen() && !header.contains(event.target)) closeMenu();
+    });
+
+    window.matchMedia('(min-width: 901px)').addEventListener('change', () => closeMenu());
+  }
+</script>
 
 <style>
   .site-header { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .wordmark { color: var(--eucalyptus); font-size: 1.15rem; font-weight: 700; letter-spacing: .14em; text-decoration: none; white-space: nowrap; }
   .wordmark span { color: var(--clay); }
-  nav { display: flex; align-items: center; justify-content: center; gap: clamp(13px, 1.65vw, 24px); }
-  nav a, .header-link { color: var(--charcoal); font-size: .84rem; text-decoration: none; transition: color .2s ease; white-space: nowrap; }
-  nav a:hover { color: var(--eucalyptus); }
-  .header-link { padding: 9px 0; border-bottom: 1px solid var(--eucalyptus); color: var(--eucalyptus); }
-  .header-link:hover { color: #405849; }
+  .main-navigation { display: flex; align-items: center; justify-content: center; gap: clamp(13px, 1.65vw, 24px); }
+  .main-navigation a { color: var(--charcoal); font-size: .84rem; text-decoration: none; transition: color .2s ease; white-space: nowrap; }
+  .main-navigation a:hover { color: var(--eucalyptus); }
+  .header-link { padding: 9px 0; border-bottom: 1px solid var(--eucalyptus); color: var(--eucalyptus) !important; }
+  .header-link:hover { color: #405849 !important; }
   .header-link span { margin-left: 8px; }
+  .menu-toggle { display: none; }
+
   @media (max-width: 1024px) {
     .site-header { gap: 16px; }
-    nav { gap: 13px; }
-    nav a, .header-link { font-size: .78rem; }
+    .main-navigation { gap: 13px; }
+    .main-navigation a { font-size: .78rem; }
   }
-  @media (max-width: 760px) {
-    .site-header { min-height: 75px; flex-wrap: wrap; padding-block: 15px 13px; }
-    nav { order: 3; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 9px 14px; padding-top: 8px; }
-    nav a, .header-link { font-size: .82rem; }
+
+  @media (max-width: 900px) {
+    .site-header { min-height: 72px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 16px; padding-block: 10px; }
+    .menu-toggle:not([hidden]) { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--eucalyptus); background: transparent; font: inherit; font-size: .83rem; font-weight: 600; cursor: pointer; transition: background-color .2s ease, border-color .2s ease; }
+    .menu-toggle:hover { background: rgba(82, 107, 92, .08); border-color: var(--eucalyptus); }
+    .menu-icon { width: 17px; height: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .menu-icon span { width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+    .site-header[data-menu-open] .menu-icon span:first-child { transform: translateY(6px) rotate(45deg); }
+    .site-header[data-menu-open] .menu-icon span:nth-child(2) { opacity: 0; }
+    .site-header[data-menu-open] .menu-icon span:last-child { transform: translateY(-6px) rotate(-45deg); }
+    .main-navigation { grid-column: 1 / -1; width: 100%; display: grid; grid-template-columns: 1fr; gap: 2px; padding: 10px 0 4px; border-top: 1px solid var(--line); }
+    .site-header[data-menu-ready]:not([data-menu-open]) .main-navigation { display: none; }
+    .main-navigation a { min-height: 44px; display: flex; align-items: center; padding: 9px 11px; border-radius: 7px; font-size: .9rem; white-space: normal; }
+    .main-navigation a:hover { background: rgba(82, 107, 92, .07); }
+    .main-navigation .header-link { min-height: 44px; justify-content: center; margin-top: 6px; border: 1px solid var(--eucalyptus); color: var(--eucalyptus) !important; }
+    .main-navigation .header-link:hover { color: var(--eucalyptus) !important; }
   }
-  @media (max-width: 390px) {
-    nav { column-gap: 9px; }
-    nav a { font-size: .77rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-toggle, .menu-icon span, .main-navigation a { transition: none; }
   }
 </style>
