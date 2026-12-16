@@ -1,7 +1,9 @@
 ---
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/dm-sans/wght.css';
-const { title = 'DIVERTI — Diverticular Health Tracker', description = 'A simple way to keep track of food, fiber, hydration, symptoms, and digestive wellbeing.' } = Astro.props;
+const { title = 'DIVERTI — Diverticular Health Tracker', description = 'A free iPhone and iPad app for keeping track of food, fiber, hydration, symptoms, and digestive wellbeing.', path = Astro.url.pathname, image = '/screenshots/today.png' } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const socialImage = new URL(image, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -10,6 +12,18 @@ const { title = 'DIVERTI — Diverticular Health Tracker', description = 'A simp
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#F7F5EF" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DIVERTI" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="DIVERTI app screen showing daily food, fiber, hydration, and symptom tracking" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
     <title>{title}</title>
   </head>
   <body>

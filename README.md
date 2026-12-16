@@ -1,6 +1,6 @@
 # DIVERTI marketing website
 
-An independent Astro static site for the upcoming DIVERTI iPhone app.
+An independent Astro static site for DIVERTI, a free iPhone and iPad app.
 
 ## Local development
 
@@ -19,4 +19,6 @@ preview a production build, run `npm run build` and `npm run preview`.
 - `public/` — static assets
 
 The site is configured for static output and the `diverti.app` production URL.
-No deployment workflow, repository, or DNS configuration is included yet.
+Production is hosted on GitHub Pages with the custom domain `diverti.app`. See
+[the website release checklist](docs/website-release.md) for the manual deploy,
+verification, and rollback procedure.

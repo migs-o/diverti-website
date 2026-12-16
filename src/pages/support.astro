@@ -8,24 +8,25 @@ const faqs = [
   { q: 'What does Delete All remove?', a: 'Delete All clears your journal entries and notes, saved foods, favorites, nutrition evidence, goal history, and hydration preferences. It also tries to clean up recognized inactive temporary export and backup files. It cannot remove Apple-managed backups, copies you already shared, or files kept by other apps.' },
   { q: 'Can I restore my data or move it to a new iPhone?', a: 'DIVERTI does not currently offer its own backup or restore feature. Apple-managed backups may include app data depending on your settings. CSV and PDF exports are for viewing or sharing and cannot be restored into DIVERTI.' },
   { q: 'Can DIVERTI give me medical advice?', a: 'No. DIVERTI helps you keep personal records. It does not diagnose or treat health conditions and is not a substitute for professional medical advice.' },
-  { q: 'When will TestFlight be available?', a: 'DIVERTI is preparing for an initial TestFlight release. Availability and invitations are not yet confirmed; please check back for updates.' },
+  { q: 'Where can I download DIVERTI?', a: 'DIVERTI is available free on the App Store for iPhone and iPad. Open the DIVERTI App Store listing to download it.' },
   { q: 'Can Support delete my journal remotely?', a: 'No. Your journal database stays on your iPhone, and Support cannot remotely access or delete it. Use Delete All in the app to clear your records.' },
 ];
 ---
 <PageLayout
   title="Support — DIVERTI"
-  description="Answers to common questions about DIVERTI, plus a direct way to contact support."
+  description="DIVERTI is a free iPhone and iPad app. Find download help, answers to common questions, and direct support contact information."
 >
   <div class="support-page">
     <section class="support-intro shell">
       <div class="intro-copy">
         <p class="eyebrow">Here to help</p>
         <h1>A little help,<br /><em>when you need it.</em></h1>
-        <p class="lede">Find a quick answer below, or get in touch with the DIVERTI team. We’re glad to help.</p>
+        <p class="lede">DIVERTI is free on the App Store for iPhone and iPad. Find a quick answer below, or get in touch with the DIVERTI team.</p>
       </div>
       <aside class="contact-note">
         <span class="contact-kicker">Have a question?</span>
         <a href="mailto:support@diverti.app">Email DIVERTI Support <span aria-hidden="true">↗</span></a>
+        <a class="download-link" href="https://apps.apple.com/us/app/diverti/id6836024908" target="_blank" rel="noopener noreferrer">View DIVERTI on the App Store <span aria-hidden="true">↗</span></a>
         <p>Please don’t include sensitive health records or screenshots unless they’re needed to explain a technical issue.</p>
       </aside>
     </section>
@@ -66,6 +67,7 @@ const faqs = [
   .contact-kicker { display: block; margin-bottom: 12px; color: var(--muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
   .contact-note > a { color: var(--eucalyptus); font-family: var(--serif); font-size: clamp(1.35rem, 2.5vw, 1.8rem); text-decoration-color: var(--sage); text-underline-offset: 5px; }
   .contact-note > a span { margin-left: 6px; color: var(--clay); font-family: var(--sans); font-size: .85rem; }
+  .contact-note > .download-link { display: inline-block; margin-top: 12px; font-family: var(--sans); font-size: .92rem; }
   .contact-note p { max-width: 340px; margin: 14px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.65; }
   .faq-section { display: grid; grid-template-columns: .65fr 1.35fr; gap: 9%; padding-block: clamp(58px, 8vw, 95px) clamp(80px, 10vw, 125px); border-top: 1px solid var(--line); }
   .faq-heading { align-self: start; position: sticky; top: 40px; }

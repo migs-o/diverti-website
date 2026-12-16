@@ -1,21 +1,20 @@
 {
   "heading": "What's next for DIVERTI",
-  "intro": "DIVERTI is continuing to evolve. Here's what's available today, what's coming next, and what we're exploring for the future.",
+  "intro": "The first version is available now. Here’s what’s included today and what we’re considering for future updates.",
   "groups": [
     {
       "id": "available-now",
-      "heading": "Available now",
+      "heading": "Now · Available today",
       "items": [
-        "Fiber tracking",
-        "Hydration tracking",
+        "Food, fiber, and hydration tracking",
         "Symptom and bowel movement logging",
-        "Personal health trends",
-        "Shareable reports"
+        "7-day, 14-day, and 30-day trends with personal goals",
+        "Food search, barcode scanning, CSV exports, and PDF reports"
       ]
     },
     {
       "id": "coming-next",
-      "heading": "Coming next",
+      "heading": "Next · Under consideration",
       "items": [
         "Saved meals",
         "Faster repeat food logging",
@@ -26,13 +25,13 @@
     },
     {
       "id": "in-the-pipeline",
-      "heading": "In the pipeline",
+      "heading": "Later · Exploring",
       "items": [
-        "Cloud backup and restore",
-        "Expanded insights",
-        "Enhanced reporting"
+        "A DIVERTI backup and restore option",
+        "Additional trend summaries",
+        "More report options"
       ]
     }
   ],
-  "disclaimer": "Plans may evolve based on user feedback and development priorities."
+  "disclaimer": "Next and Later describe areas being considered, not committed release dates. Plans may change with feedback and development priorities."
 }

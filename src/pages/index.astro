@@ -4,6 +4,8 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import roadmap from '../data/roadmap.json';
 
+const appStoreUrl = 'https://apps.apple.com/us/app/diverti/id6836024908';
+
 const roadmapGroups = roadmap.groups
   .map((group) => ({ ...group, items: group.items.slice(0, 5) }))
   .filter((group) => group.items.length > 0);
@@ -19,7 +21,10 @@ const roadmapGroups = roadmap.groups
           <p class="eyebrow"><span class="eyebrow-dot"></span> Diverticular Health Tracker</p>
           <h1>Keep track of<br /><em>the details</em> that matter.</h1>
           <p class="hero-description">A simple diary for food, fiber, hydration, and symptoms related to diverticular health.</p>
-          <a class="button button-primary" href="#signup">Get notified at launch <span aria-hidden="true">↗</span></a>
+          <a class="app-store-badge" href={appStoreUrl} aria-label="Download DIVERTI on the App Store (opens in a new tab)" target="_blank" rel="noopener noreferrer">
+            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="250" height="83" alt="Download on the App Store" />
+          </a>
+          <p class="availability-note">Available December 16, 2026 · Free · For iPhone and iPad</p>
           <p class="hero-footnote">A clear record of your day.</p>
         </div>
         <figure class="hero-product">
@@ -109,7 +114,7 @@ const roadmapGroups = roadmap.groups
             <div><span class="detail-index">01</span><h3>On your device</h3><p>Your tracking history is stored locally by default.</p></div>
             <div><span class="detail-index">02</span><h3>Your choice to export</h3><p>You control when to export a report from your records.</p></div>
           </div>
-          <p class="privacy-caveat">Email addresses for launch updates are handled by Formspree. Food lookup may make network requests to retrieve food information.</p>
+          <p class="privacy-caveat">Email addresses for product updates are handled by Formspree. Food lookup may make network requests to retrieve food information.</p>
         </div>
       </div>
     </section>
@@ -142,15 +147,15 @@ const roadmapGroups = roadmap.groups
 
     <section class="coming" id="signup">
       <div class="shell coming-inner">
-        <p class="eyebrow">On its way</p>
-        <h2>DIVERTI is coming<br /><em>soon to iPhone.</em></h2>
-        <p class="signup-intro">Get notified at launch.</p>
+        <p class="eyebrow">Stay in the loop</p>
+        <h2>Keep up with<br /><em>what’s next.</em></h2>
+        <p class="signup-intro">Get occasional updates about new DIVERTI features and improvements.</p>
         <form class="signup-form" action="https://formspree.io/f/mbgyoljy" method="POST">
-          <label class="visually-hidden" for="launch-email">Email address</label>
-          <input id="launch-email" type="email" name="email" autocomplete="email" placeholder="Email address" aria-describedby="signup-status signup-privacy" required />
-          <button class="button button-light" type="submit">Notify me <span aria-hidden="true">↗</span></button>
+          <label class="visually-hidden" for="updates-email">Email address</label>
+          <input id="updates-email" type="email" name="email" autocomplete="email" placeholder="Email address" aria-describedby="signup-status signup-privacy" required />
+          <button class="button button-light" type="submit">Get updates <span aria-hidden="true">↗</span></button>
           <p class="signup-status" id="signup-status" role="status" aria-live="polite" aria-atomic="true"></p>
-          <p class="signup-privacy" id="signup-privacy">We’ll use your email for launch updates. <a href="/privacy">Privacy details</a></p>
+          <p class="signup-privacy" id="signup-privacy">We’ll use your email for DIVERTI product updates. <a href="/privacy">Privacy details</a></p>
         </form>
         <a class="support-link" href="mailto:support@diverti.app">Questions? Email support@diverti.app</a>
       </div>
@@ -183,6 +188,10 @@ const roadmapGroups = roadmap.groups
   .button { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 0 23px; border: 1px solid transparent; border-radius: 4px; font-size: .92rem; font-weight: 600; text-decoration: none; transition: transform .18s ease, background-color .18s ease, color .18s ease; }
   .button:hover { transform: translateY(-2px); }
   .button-primary { margin-top: 30px; background: var(--eucalyptus); color: var(--cream); }
+  .app-store-badge { display: inline-flex; align-items: center; min-height: 83px; margin-top: 20px; }
+  .app-store-badge img { display: block; width: 160px; height: auto; }
+  .app-store-badge:focus-visible { outline: 3px solid var(--clay); outline-offset: 5px; border-radius: 5px; }
+  .availability-note { margin: 0; color: var(--muted); font-size: .85rem; }
   .button-primary:hover { background: #405849; }
   .hero-footnote { margin: 26px 0 0; color: var(--muted); font-family: var(--serif); font-size: 1rem; font-style: italic; }
   .hero-product, .diary-product, .trends-product { margin: 0; display: flex; flex-direction: column; align-items: center; }
@@ -267,6 +276,7 @@ const roadmapGroups = roadmap.groups
   .coming h2 { margin: 0; font-size: clamp(3.3rem, 6.7vw, 6.2rem); line-height: .96; }
   .coming h2 em { color: var(--eucalyptus); }
   .signup-intro { margin: 21px 0 0; color: var(--muted); font-size: 1.05rem; }
+  .coming h2 { text-wrap: balance; }
   .signup-form { width: min(100%, 490px); display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 18px; }
   .signup-form input { min-width: 0; min-height: 54px; padding: 0 15px; border: 1px solid #526B5C; border-radius: 4px; background: var(--cream); color: var(--charcoal); font: inherit; }
   .signup-form input::placeholder { color: var(--muted); opacity: 1; }
@@ -423,10 +433,10 @@ const roadmapGroups = roadmap.groups
         isComplete = true;
         emailInput.disabled = true;
         submitButton.textContent = 'You’re on the list';
-        showMessage('Thanks — you’re signed up for launch updates.', 'success');
+        showMessage('Thanks — you’re signed up for DIVERTI product updates.', 'success');
       } catch {
         submitButton.disabled = false;
-        submitButton.innerHTML = 'Notify me <span aria-hidden="true">↗</span>';
+        submitButton.innerHTML = 'Get updates <span aria-hidden="true">↗</span>';
         showMessage('We couldn’t submit your signup. Please try again, or email support@diverti.app.', 'error');
       } finally {
         isSubmitting = false;
